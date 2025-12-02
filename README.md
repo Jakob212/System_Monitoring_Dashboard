@@ -84,24 +84,6 @@ Containerization
 - Docker with WSL2 backend
 - Python 3.11 slim image
 
-## Project Structure
-
-System_Monitoring_Dashboard/
-│
-├── app/
-│   ├── main_host.py          (Windows + combined API)
-│   ├── main_container.py     (Linux API inside Docker)
-│   ├── metrics.py            (Shared metric logic)
-│   ├── static/
-│   │   ├── index.html
-│   │   ├── style.css
-│   │   └── app.js
-│   └── __init__.py
-│
-├── Dockerfile
-├── requirements.txt
-└── README.md
-
 ## What This Project Demonstrates
 
 - Clear REST API design
