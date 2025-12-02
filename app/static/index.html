@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>System Monitor Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System Monitor Dashboard</h1>
+    <p>Live metrics from your Windows host and Linux (Docker/WSL)</p>
+  </header>
+
+  <main>
+    <section class="systems-grid">
+      <!-- Windows Host -->
+      <section class="system-section">
+        <h2>Windows Host</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>CPU</h3>
+            <p><span id="cpuPercent-win">–</span>%</p>
+            <small>Logical cores: <span id="cpuCores-win">–</span></small>
+          </div>
+
+          <div class="card">
+            <h3>Memory</h3>
+            <p><span id="memPercent-win">–</span>%</p>
+            <small><span id="memUsed-win">–</span> / <span id="memTotal-win">–</span> MB</small>
+          </div>
+
+          <div class="card">
+            <h3>Disk</h3>
+            <p><span id="diskPercent-win">–</span>%</p>
+            <small><span id="diskUsed-win">–</span> / <span id="diskTotal-win">–</span> GB</small>
+          </div>
+
+          <div class="card">
+            <h3>Network</h3>
+            <p>Sent: <span id="netSent-win">–</span> MB</p>
+            <p>Recv: <span id="netRecv-win">–</span> MB</p>
+          </div>
+
+          <div class="card">
+            <h3>Uptime</h3>
+            <p><span id="uptime-win">–</span></p>
+            <small><span id="platform-win">–</span></small>
+          </div>
+        </div>
+
+        <div class="table-section">
+          <h3>Top Processes (Windows, by CPU)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Name</th>
+                <th>CPU %</th>
+                <th>MEM %</th>
+              </tr>
+            </thead>
+            <tbody id="processTableBody-win">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Linux (Docker/WSL) -->
+      <section class="system-section">
+        <div class="section-header-with-status">
+          <h2>Linux (Docker / WSL)</h2>
+          <span id="linux-status" class="status-badge status-offline">offline</span>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>CPU</h3>
+            <p><span id="cpuPercent-lin">–</span>%</p>
+            <small>Logical cores: <span id="cpuCores-lin">–</span></small>
+          </div>
+
+          <div class="card">
+            <h3>Memory</h3>
+            <p><span id="memPercent-lin">–</span>%</p>
+            <small><span id="memUsed-lin">–</span> / <span id="memTotal-lin">–</span> MB</small>
+          </div>
+
+          <div class="card">
+            <h3>Disk</h3>
+            <p><span id="diskPercent-lin">–</span>%</p>
+            <small><span id="diskUsed-lin">–</span> / <span id="diskTotal-lin">–</span> GB</small>
+          </div>
+
+          <div class="card">
+            <h3>Network</h3>
+            <p>Sent: <span id="netSent-lin">–</span> MB</p>
+            <p>Recv: <span id="netRecv-lin">–</span> MB</p>
+          </div>
+
+          <div class="card">
+            <h3>Uptime</h3>
+            <p><span id="uptime-lin">–</span></p>
+            <small><span id="platform-lin">–</span></small>
+          </div>
+        </div>
+
+        <div class="table-section">
+          <h3>Top Processes (Linux, by CPU)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Name</th>
+                <th>CPU %</th>
+                <th>MEM %</th>
+              </tr>
+            </thead>
+            <tbody id="processTableBody-lin">
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <small>Powered by Python, FastAPI, psutil & Docker</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
